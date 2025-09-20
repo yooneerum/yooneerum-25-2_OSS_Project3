@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        button {
+            border: none;
+            padding-left: 10px;
+            padding-right: 10px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Dinamic Web page</h1>
+    <input id="enter" type="text">
+    <button id="push" style="background-color: blue;">추가</button>
+    <button id="delete" style="background-color: green;">삭제</button>
+    <ul id="lists">
+
+    </ul>
+</body>
+
+</html>
+
+<script>
+    const pbtn = document.getElementById("push");
+    const dbtn = document.getElementById("delete");
+
+    function pushdata() {
+        const texts = document.getElementById("enter");
+        const values = texts.value.split(",");
+
+        values.forEach(item => {
+            const trimmed = item.trim();
+            if (trimmed !== "") {
+            const newlist = document.createElement("li");
+            newlist.innerText = trimmed;
+            document.getElementById("lists").appendChild(newlist);
+            texts.value = "";
+        }
+        });
+        
+    }
+
+    function deletedata() {
+        document.getElementById("lists").innerHTML = "";
+    }
+
+    pbtn.addEventListener("click", pushdata);
+    dbtn.addEventListener("click", deletedata);
+
+</script>
